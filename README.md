@@ -1,4 +1,4 @@
-# Proyecto Final - API de Corredores
+# Final - API de Corredores
 
 ## Descripción
 API REST para gestionar corredores y detectar alertas de proximidad entre ellos usando la fórmula de Haversine.
@@ -142,27 +142,7 @@ DB_HOST=localhost
 DB_PORT=3306
 ```
 
-### Cambiar a MySQL
-Para cambiar de memoria a MySQL, solo modificar `src/routes/corredorRoutes.js`:
 
-```javascript
-// Cambiar:
-import corredorRepository from '../repository/corredorRepository.js';
-
-// Por:
-import Corredor from '../model/corredor.js';
-
-// Y:
-const corredorService = createCorredorService(corredorRepository);
-
-// Por:
-const corredorService = createCorredorService(Corredor);
-```
-
-También descomentar la sincronización en `src/app.js`:
-```javascript
-await connection.sync({ alter: false });
-```
 
 ## Validaciones y Manejo de Errores
 
@@ -172,21 +152,6 @@ await connection.sync({ alter: false });
 - Rangos numéricos de latitud/longitud
 - Sanitización de inputs
 - Validación a nivel de modelo (Sequelize)
-
-### Manejo de Errores
-- Middleware centralizado de errores
-- Clases de errores personalizadas (BadRequestError, ValidationError, etc.)
-- Manejo automático de errores asíncronos con `asyncHandler`
-- Respuestas consistentes con formato JSON
-
-## Características Destacadas
-
-✅ **Inyección de Dependencias:** Código desacoplado y testeable  
-✅ **Arquitectura en Capas:** Separación clara de responsabilidades  
-✅ **Código Limpio:** Mensajes centralizados en constantes  
-✅ **Validaciones Robustas:** Múltiples capas de validación  
-✅ **Alertas de Proximidad:** Cálculo GPS con fórmula de Haversine  
-✅ **Preparado para MySQL:** Fácil migración a base de datos
 
 ## Nota Importante
 **El proyecto actualmente usa almacenamiento en memoria.** La configuración de MySQL se dejó preparada porque ya estaba implementada, pero no está activa. Esto permite una fácil migración a base de datos en el futuro sin cambios significativos en el código.
