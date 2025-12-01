@@ -1,4 +1,5 @@
-// Clase para errores personalizados
+import { ERROR_MESSAGES } from '../../constants/messages/errors.js';
+
 export class CustomError extends Error {
     constructor(message, statusCode = 500) {
         super(message);
@@ -8,33 +9,33 @@ export class CustomError extends Error {
     }
 }
 
-// Errores específicos comunes
+
 export class NotFoundError extends CustomError {
-    constructor(message = 'Recurso no encontrado') {
+    constructor(message = ERROR_MESSAGES.NOT_FOUND) {
         super(message, 404);
     }
 }
 
 export class BadRequestError extends CustomError {
-    constructor(message = 'Solicitud inválida') {
+    constructor(message = ERROR_MESSAGES.BAD_REQUEST) {
         super(message, 400);
     }
 }
 
 export class UnauthorizedError extends CustomError {
-    constructor(message = 'No autorizado') {
+    constructor(message = ERROR_MESSAGES.UNAUTHORIZED) {
         super(message, 401);
     }
 }
 
 export class ForbiddenError extends CustomError {
-    constructor(message = 'Acceso prohibido') {
+    constructor(message = ERROR_MESSAGES.FORBIDDEN) {
         super(message, 403);
     }
 }
 
 export class ValidationError extends CustomError {
-    constructor(message = 'Error de validación') {
+    constructor(message = ERROR_MESSAGES.VALIDATION_ERROR) {
         super(message, 422);
     }
 }

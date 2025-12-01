@@ -1,4 +1,3 @@
-// Middleware para rutas no encontradas
 export const notFound = (req, res, next) => {
     const error = new Error(`Ruta no encontrada - ${req.originalUrl}`);
     error.statusCode = 404;

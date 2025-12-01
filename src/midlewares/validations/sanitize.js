@@ -1,11 +1,9 @@
-// Middleware para sanitizar inputs
+
 export const sanitizeInput = (req, res, next) => {
-    // Sanitizar body
     if (req.body) {
         req.body = sanitizeObject(req.body);
     }
 
-    // Sanitizar query
     if (req.query) {
         req.query = sanitizeObject(req.query);
     }
@@ -13,13 +11,12 @@ export const sanitizeInput = (req, res, next) => {
     next();
 };
 
-// Función auxiliar para sanitizar objetos
+
 const sanitizeObject = (obj) => {
     const sanitized = {};
     
     for (const [key, value] of Object.entries(obj)) {
         if (typeof value === 'string') {
-            // Remover espacios extra y tags HTML básicos
             sanitized[key] = value.trim().replace(/<[^>]*>/g, '');
         } else if (typeof value === 'object' && value !== null) {
             sanitized[key] = sanitizeObject(value);
@@ -31,7 +28,6 @@ const sanitizeObject = (obj) => {
     return sanitized;
 };
 
-// Middleware para prevenir inyección NoSQL
 export const preventNoSQLInjection = (req, res, next) => {
     const checkForInjection = (obj) => {
         for (const key in obj) {

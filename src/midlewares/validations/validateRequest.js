@@ -1,6 +1,6 @@
 import { ValidationError } from '../errors/customError.js';
 
-// Middleware genérico para validar request body
+
 export const validateRequest = (schema) => {
     return (req, res, next) => {
         const { error, value } = schema.validate(req.body, {
@@ -18,7 +18,7 @@ export const validateRequest = (schema) => {
     };
 };
 
-// Validar parámetros de ruta
+
 export const validateParams = (schema) => {
     return (req, res, next) => {
         const { error, value } = schema.validate(req.params, {
@@ -35,7 +35,7 @@ export const validateParams = (schema) => {
     };
 };
 
-// Validar query strings
+
 export const validateQuery = (schema) => {
     return (req, res, next) => {
         const { error, value } = schema.validate(req.query, {
